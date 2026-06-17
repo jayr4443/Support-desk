@@ -1,0 +1,127 @@
+body {
+    background-color: #f8f9fa;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #212529, #343a40);
+    color: #fff;
+    padding-top: 20px;
+    transform: translateX(0); /* default visible */
+    transition: transform 0.4s ease-in-out; /* smoother animation */
+    z-index: 1050;
+}
+
+.sidebar a {
+    color: #ddd;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: #495057;
+    color: #fff;
+    padding-left: 25px;
+}
+
+.sidebar.active {
+    transform: translateX(-100%); /* slides out smoothly */
+}
+
+/* Content */
+.content {
+    margin-left: 250px;
+    padding: 20px;
+    transition: margin-left 0.4s ease-in-out;
+}
+
+.content.expanded {
+    margin-left: 0;
+}
+
+/* Navbar */
+.navbar {
+    transition: margin-left 0.4s ease-in-out, background 0.3s ease;
+    margin-left: 250px;
+}
+
+.navbar.expanded {
+    margin-left: 0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Cards */
+.card {
+    border-radius: 15px;
+    border: none;
+}
+
+.priority-badge {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+}
+
+.priority-high {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.priority-medium {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.priority-low {
+    background-color: #198754;
+    color: #fff;
+}
+
+/* Active link highlight */
+.sidebar a.active {
+    background-color: #0d6efd;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Slide form *//* Drawer-style Offcanvas */
+/* .drawer-form {
+    width: 700px !important;  
+    max-width: 100%;
+    height: 100%;             
+    border-left: 1px solid #ddd;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+} */
+
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .navbar {
+        margin-left: 0;
+    }
+}

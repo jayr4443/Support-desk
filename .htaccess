@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /it-ticketing/
+
+# ✅ Route login.php at root to the real file
+
+RewriteRule ^login\.php$ frontend/pages/user/login.php [L]
+
+# ✅ Route login.account to login.php (loads same page)
+
+RewriteRule ^login\.account$ frontend/pages/user/login.php [L]
